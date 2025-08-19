@@ -1,0 +1,136 @@
+body {
+    margin: 0;
+    font-family: 'Orbitron', sans-serif;
+    background: radial-gradient(circle at top, #cd5862, #a82399);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.player {
+    background: rgba(4, 27, 39, 0.95);
+    padding: 25px;
+    border-radius: 20px;
+    width: 350px;
+    text-align: center;
+    box-shadow: 0 0 25px #ff00ff, 0 0 50px #00ffff;
+}
+
+/* Circular Album Frame */
+.album-frame {
+    border: 5px solid transparent;
+    border-radius: 50%;
+    padding: 5px;
+    display: inline-block;
+    background: linear-gradient(135deg, #ff00ff, #00ffff);
+    box-shadow: 0 0 25px #ff00ff, 0 0 50px #00ffff;
+    animation: rotate 20s linear infinite paused;
+}
+.album-frame.playing {
+    animation-play-state: running;
+}
+.album-frame img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+}
+
+/* Song Info */
+#title {
+    font-size: 18px;
+    margin-top: 15px;
+}
+#artist {
+    font-size: 14px;
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+/* Progress Bar */
+.progress-container {
+    height: 8px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 5px;
+}
+.progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #00ffff, #ff00ff);
+    box-shadow: 0 0 10px #00ffff, 0 0 20px #ff00ff;
+    border-radius: 5px;
+}
+
+/* Time Display */
+.time {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.controls button {
+    background: none;
+    border: 2px solid #00ffff;
+    color: #00ffff;
+    padding: 10px;
+    border-radius: 50%;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.controls button:hover {
+    background: #00ffff;
+    color: black;
+    box-shadow: 0 0 15px #00ffff;
+}
+
+/* Volume */
+.volume-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+.volume-container input {
+    width: 100px;
+}
+
+/* Playlist */
+#playlist {
+    list-style: none;
+    padding: 0;
+    max-height: 150px;
+    overflow-y: auto;
+}
+#playlist li {
+    padding: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    cursor: pointer;
+    transition: background 0.3s;
+}
+#playlist li:hover {
+    background: rgba(255,255,255,0.1);
+}
+#playlist li.active {
+    background: #1591ba;
+    color: black;
+}
+
+/* Rotation Animation */
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
